@@ -21,34 +21,32 @@ public class MaxSubarraySum {
     class Solution {
 
         public int maxSubarraySum(int[] arr, int k) {
-
-            // Example: arr = [100, 200, 300, 400]
+            // arr = [100,200,300,400]
             int n = arr.length;
-
-            int low = 0, high = k - 1;
+            int low=0 ,high=k-1;
             int sum = 0;
 
-            // Calculate the sum of the first window
-            for (int i = 0; i < k; i++) {
+            //calculating the size of first window
+            for(int i=0; i<k; i++){
                 sum = sum + arr[i];
             }
 
-            int max_sum = sum;
-
-            while (high < n - 1) {
-
-                sum = sum - arr[low];
-
-                // Slide the window
+            int res = 0;
+            while(high < n){
+                //slide the window
                 low++;
                 high++;
 
-                sum = sum + arr[high];
+                if(high==n) break;
 
-                max_sum = Math.max(max_sum, sum);
+                sum=sum-arr[low-1];
+                sum=sum+arr[high];
+
+                res = Math.max(res,sum);
+
             }
-
-            return max_sum;
+            return res;
         }
+
     }
 }
